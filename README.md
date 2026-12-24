@@ -27,3 +27,15 @@ $ npm run lint
 ```
 
 Case studies live in `content/work/*.md`, with their images in `public/work/<slug>/`.
+
+## Design
+
+`design/q5-site.figcraft` is the design file. Open it in FigCraft. Its pages:
+
+- **Foundations**: the mark, colours, text styles and spacing
+- **Components**: buttons, nav, footer, project cards and so on, each linked to its Vue file
+- **Site today**: the pages as they're built now
+- **Proposals (for review)**: ideas that aren't built yet, with notes
+
+Its variables have the same names and values as `app/assets/scss/tokens.scss`, and its text
+styles match `app/assets/scss/type.scss`. If you change one, change the other.
