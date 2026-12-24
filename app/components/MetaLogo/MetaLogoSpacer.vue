@@ -20,6 +20,8 @@
 
   @include breakpoint(thone) {
     position: initial;
+    display: grid;
+    align-items: center;
     padding: 100px 0;
   }
 }
@@ -31,6 +33,7 @@
 
   @include breakpoint(thone) {
     position: initial;
+    height: auto;
   }
 }
 </style>

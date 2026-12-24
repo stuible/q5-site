@@ -111,6 +111,17 @@ onBeforeUnmount(() => {
 <style lang="scss">
 // Not scoped: the selectors reach into slotted components, and the keyframe names
 // must stay unhashed for the JS fallback to find them
+
+// The mark's two gaps are the same size, as they are in the logo: both spacer rows
+// share the height of whichever words need more room
+@include breakpoint(thone) {
+  .hero-mark {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto 1fr auto;
+  }
+}
+
 @media (max-width: 449px) and (prefers-reduced-motion: no-preference) {
   // Holds the mark's place in the page so content starts below it. Its height is
   // the pieces' combined aspect ratios: top stroke, gap, middle, gap, bottom.
