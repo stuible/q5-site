@@ -41,6 +41,11 @@ const { address, href, user, domain } = useContactEmail();
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
+  // Centres what you see, letters plus underline: the box runs from the tops of the
+  // letters to the baseline, and the padding covers the underline below it. Browsers
+  // place this font differently within its line, so centring the line sat too low.
+  text-box: trim-both cap alphabetic;
+  padding-bottom: 0.37em;
 }
 
 // Until the browser puts the address together, CSS shows it in the same place, so it
@@ -55,5 +60,7 @@ const { address, href, user, domain } = useContactEmail();
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
+  // Lines up with the middle of the lowercase letters
+  margin-bottom: 0.2em;
 }
 </style>
