@@ -53,6 +53,10 @@ export default defineNuxtConfig({
   },
 
   ogImage: { enabled: false },
+  // Bundled with @nuxtjs/seo 6, not used here: AI Ready publishes llms.txt and a
+  // Markdown copy of every page; Skew Protection needs asset storage kept between builds
+  aiReady: false,
+  skewProtection: false,
 
   schemaOrg: {
     identity: {
