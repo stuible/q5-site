@@ -11,7 +11,7 @@
         max-width: bp(phone) - ($container-mobile-padding * 2);
 
         path {
-            fill: black;
+            fill: var(--color-ink);
             stroke: none;
         }
     }

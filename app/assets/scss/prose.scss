@@ -1,0 +1,80 @@
+@use "globals" as *;
+
+// Case study bodies, written in Markdown (content/work)
+.prose {
+    max-width: 40em;
+
+    h2 {
+        @include text(heading);
+        margin-top: var(--space-6);
+    }
+
+    h3 {
+        margin-top: var(--space-4);
+    }
+
+    // Space between consecutive blocks; headings sit closer to what they introduce
+    > * + :is(p, ul, ol, blockquote, picture, div) {
+        margin-top: var(--space-2);
+    }
+
+    > picture + *,
+    > :is(p, ul, ol, div) + picture {
+        margin-top: var(--space-4);
+    }
+
+    picture > img {
+        border-radius: var(--radius-image);
+    }
+
+    // An image's caption: an italic line straight after it
+    > picture + p:has(> em:only-child) {
+        margin-top: var(--space-1);
+        font-size: 0.875em;
+    }
+
+    a {
+        @include text-link;
+    }
+
+    ol {
+        list-style: decimal;
+        padding-left: 1.25em;
+
+        li::marker {
+            font-weight: bold;
+        }
+    }
+
+    li + li {
+        margin-top: var(--space-1);
+    }
+
+    blockquote {
+        position: relative;
+        margin: var(--space-3) 0 0;
+
+        @include breakpoint(phone) {
+            padding-left: 2.5em;
+        }
+
+        &::before {
+            content: open-quote;
+            display: block;
+            height: 0.5em;
+            font-size: 5em;
+            font-weight: bold;
+            line-height: 1;
+
+            @include breakpoint(phone) {
+                position: absolute;
+                top: -0.1em;
+                left: -0.05em;
+            }
+        }
+
+        p + p {
+            margin-top: var(--space-2);
+        }
+    }
+}

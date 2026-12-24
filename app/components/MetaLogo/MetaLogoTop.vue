@@ -7,23 +7,31 @@
       playsinline
       muted
       loop
-      preload="auto"
-      poster="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAAAXCAQAAACFDSjoAAAAMElEQVR42u3PAQ0AAAgDoL9/aM3hhAY0k2eqrKysrKysrKysrKysrKysrKysrHzWAvNOFwEAXr4iAAAAAElFTkSuQmCC"
+      preload="metadata"
+      width="726"
+      height="138"
+      :poster="poster"
+      aria-hidden="true"
     >
-      <source src="~/assets/videos/logo-top-video.mp4" type="video/mp4" >
+      <!-- Phones show the CTA below instead, so they skip the download; so does anyone
+           who prefers reduced motion, who sees the still poster -->
+      <source
+        src="~/assets/videos/logo-top-video.mp4"
+        type="video/mp4"
+        media="(min-width: 450px) and (prefers-reduced-motion: no-preference)"
+      >
     </video>
-    <MetaLogoTopCTA class="top-logo" :email="email" />
+    <MetaLogoTopCTA class="top-logo" />
   </div>
 </template>
 
 <script setup>
-defineProps({ email: { type: String, default: "" } });
+import poster from "~/assets/videos/logo-top-poster.jpg";
 </script>
 
 <style scoped lang="scss">
 video {
-  object-fit: inherit;
-
+  object-fit: cover;
   display: none;
 
   @include breakpoint(phone) {

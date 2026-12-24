@@ -3,52 +3,51 @@
     <div class="container">
       <ul>
         <li>© Q5 {{ currentYear }}</li>
-        <li v-for="(social, index) in socials" :key="index">
-          <a :href="social.link" target="_blank">{{ social.name }}</a>
-        </li>
+        <li><a href="https://www.instagram.com/Q5canada/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/Q5canada/" target="_blank">Facebook</a></li>
+        <li><a :href="href">Email</a></li>
       </ul>
     </div>
   </footer>
 </template>
 
 <script setup>
-const socials = ref([
-  {
-    name: "Instagram",
-    link: "https://www.instagram.com/Q5canada/",
-  },
-  {
-    name: "Facebook",
-    link: "https://www.facebook.com/Q5canada/",
-  },
-  {
-    name: "Email",
-    link: "",
-  },
-]);
+const { href } = useContactEmail();
 const currentYear = new Date().getFullYear();
-
-onMounted(() => {
-  // Add email link with JS after component mounts to avoid people scraping the site
-  socials.value.find((item) => item.name == "Email").link =
-    "mailto:contact" + "@q-5.ca";
-});
 </script>
 
 <style lang="scss">
 footer {
-  margin-top: 100px;
+  margin-top: var(--space-section);
 
   ul {
-    list-style: none;
     display: flex;
-    padding: 50px 0;
-    font-weight: bold;
     flex-direction: column;
     justify-content: space-between;
+    padding: var(--space-5) 0;
+    font-weight: bold;
 
     @include breakpoint(thone) {
       flex-direction: row;
+    }
+  }
+
+  // Tall enough to tap comfortably
+  li {
+    padding: 0.5em 0;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.5em 0;
+    margin: -0.5em 0;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color var(--speed) var(--ease);
+
+    @include hover {
+      text-decoration-color: currentColor;
     }
   }
 }

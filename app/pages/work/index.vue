@@ -17,11 +17,6 @@ useSeoMeta({
 
 <style lang="scss" scoped>
 h1 {
-  font-size: 2.5em;
-  margin: 0 0 0.75em;
-
-  @include breakpoint(tablet) {
-    font-size: 3em;
-  }
+  margin-bottom: var(--space-4);
 }
 </style>

@@ -2,7 +2,7 @@
   <header id="top-nav" :class="{ solid: type === 'solid', home: type !== 'solid' }">
     <nav class="container">
       <NuxtLink id="nav-logo-link" to="/" aria-label="Q5 home"><Logo id="nav-logo" /></NuxtLink>
-      <button-link id="cta" :href="`${email}`">Let's Make Something</button-link>
+      <button-link id="cta" :href="href">Let's Make Something</button-link>
     </nav>
   </header>
 </template>
@@ -12,11 +12,7 @@ import Logo from "~/assets/logo/logo.svg";
 
 defineProps({ type: { type: String, default: "" } });
 
-// Add email link with JS after component mounts to avoid people scraping the site
-const email = ref("");
-onMounted(() => {
-  email.value = "mailto:contact" + "@q-5.ca";
-});
+const { href } = useContactEmail();
 </script>
 
 <style lang="scss" scoped>
@@ -25,7 +21,7 @@ onMounted(() => {
   position: sticky;
   top: 0;
   z-index: 2;
-  background-color: white;
+  background-color: var(--color-paper);
 
   nav {
     height: $nav-height-mobile;
@@ -37,7 +33,7 @@ onMounted(() => {
     background-color: transparent;
 
     &.solid {
-      background-color: white;
+      background-color: var(--color-paper);
     }
 
     nav {
@@ -52,6 +48,7 @@ nav {
   justify-content: space-between;
 }
 #nav-logo {
+  display: block;
   width: 25px;
 }
 </style>

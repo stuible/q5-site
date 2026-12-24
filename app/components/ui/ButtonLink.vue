@@ -1,5 +1,5 @@
 <template>
-  <a :href="href" :target="target"><slot /></a>
+  <a :href="href" :target="target" class="button"><slot /></a>
 </template>
 
 <script setup>
@@ -9,25 +9,46 @@ defineProps({
 });
 </script>
 
-<style lang="scss" scoped>
-a {
-  display: flex;
+<style lang="scss">
+.button {
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding: 0em 0.85em;
-  padding-top: 0.1em;
-  border: black 2px solid;
-  min-height: 3em;
+  gap: 0.6em;
+  min-height: 3rem;
+  // Unica sits slightly high in its line; the extra top padding centres it optically
+  padding: 0.1em 0.95em 0;
+  border: var(--stroke) solid var(--color-ink);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
-  font-size: 0.8em;
+  transition:
+    background-color var(--speed) var(--ease),
+    color var(--speed) var(--ease);
 
-  &:hover {
-    background-color: black;
-    color: white;
+  @include hover {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  &:active {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  // Icons follow the text colour
+  svg {
+    flex: none;
+    margin-top: -0.1em;
+
+    * {
+      stroke: currentColor;
+    }
   }
 
   @include breakpoint(phablet) {
-    font-size: 1em;
+    font-size: 1rem;
   }
 }
 </style>

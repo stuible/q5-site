@@ -1,0 +1,21 @@
+// Hover styles only where there's a real pointer: on touch screens a tapped element
+// would otherwise stay stuck in its hover state
+@mixin hover {
+    @media (hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+}
+
+// The underlined text link
+@mixin text-link {
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.3em;
+    transition: text-underline-offset var(--speed) var(--ease);
+
+    @include hover {
+        text-underline-offset: 0.45em;
+    }
+}

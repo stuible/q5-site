@@ -1,0 +1,38 @@
+// Design tokens: the one place type sizes, spacing and motion are set. The same
+// names and desktop values are variables in design/q5-site.figcraft.
+//
+// Type sizes are fluid, so they grow with the screen instead of jumping at breakpoints.
+// Their rem parts scale with the larger base size on phones (see ui.scss).
+
+:root {
+    --color-ink: #000;
+    --color-paper: #fff;
+
+    --text-display: clamp(1.5rem, 8vw - 12px, 4rem); // home tagline
+    --text-title: clamp(2.125rem, 1.5rem + 2.4vw, 3rem); // page titles, home sections
+    --text-heading: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); // case study sections
+    --text-lead: clamp(1.125rem, 0.5rem + 2.5vw, 2rem); // the Us paragraphs
+    --text-subhead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); // projects, people, steps
+    --text-large: clamp(1.0625rem, 0.9rem + 0.5vw, 1.25rem); // project summaries
+    --text-body: 1rem;
+    --text-label: clamp(0.6875rem, 0.6rem + 0.2vw, 0.75rem); // tags
+
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+    --space-6: 4rem;
+    // Between the sections of a page
+    --space-section: clamp(4.5rem, 9vw, 7rem);
+
+    --radius-image: 6px;
+    --stroke: 2px;
+
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --speed: 200ms;
+
+    @media (prefers-reduced-motion: reduce) {
+        --speed: 0ms;
+    }
+}

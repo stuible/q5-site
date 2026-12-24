@@ -103,6 +103,16 @@ export default defineNuxtConfig({
     id: process.env.GOOGLE_ANALYTICS_ID,
   },
 
+  hooks: {
+    // Nuxt would prefetch the hero video for everyone; let the <video> decide, since
+    // phones and reduced-motion visitors never play it
+    'build:manifest'(manifest) {
+      for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'video') file.prefetch = false
+      }
+    },
+  },
+
   vite: {
     css: {
       preprocessorOptions: {

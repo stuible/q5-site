@@ -44,38 +44,30 @@ const steps = [
 
 <style lang="scss" scoped>
 #process {
-  list-style: none;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1em 1em;
-  font-size: 1em;
-  font-weight: bold;
-  padding: 0;
+  gap: var(--space-5) var(--space-4);
+
+  @include breakpoint(thone) {
+    grid-template-columns: 1fr 1fr;
+  }
 
   @include breakpoint(phablet) {
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
   }
+}
 
-  @include breakpoint(tablet) {
-    font-size: 1.5em;
-  }
+.icon {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--space-3);
+}
 
-  .step {
-    h3 {
-      margin: 0;
-    }
+h3 {
+  margin-bottom: var(--space-1);
+}
 
-    p {
-      font-size: 1rem;
-      font-weight: normal;
-      max-width: 22em;
-    }
-
-    .icon {
-      width: 4rem;
-      padding-bottom: 1em;
-      height: auto;
-    }
-  }
+p {
+  max-width: 22em;
 }
 </style>

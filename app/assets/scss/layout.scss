@@ -1,11 +1,21 @@
 @use "globals" as *;
 
 .container {
-    max-width: 1080px;
+    // 1080px of content plus the side padding
+    max-width: 1080px + $container-padding * 2;
     margin: 0 auto;
     padding: 0 $container-mobile-padding;
 
     @include breakpoint(phone) {
         padding: 0 $container-padding;
+    }
+}
+
+// A titled part of the home page
+.section {
+    margin-top: var(--space-section);
+
+    > h2 {
+        margin-bottom: var(--space-4);
     }
 }

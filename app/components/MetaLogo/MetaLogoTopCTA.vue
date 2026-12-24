@@ -1,15 +1,16 @@
 <template>
   <!-- The top stroke of the Q5 mark, carrying the email link on phones -->
   <div class="logo-top-cta">
-    <a :href="`mailto:${email}`" class="cta-link">
-      <span class="cta-label">{{ email }}</span>
+    <a :href="href" class="cta-link">
+      <span v-if="address" class="cta-label">{{ address }}</span>
+      <span v-else class="cta-label pending" :data-user="user" :data-domain="domain" />
       <svg class="cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" /></svg>
     </a>
   </div>
 </template>
 
 <script setup>
-defineProps({ email: { type: String, default: "" } });
+const { address, href, user, domain } = useContactEmail();
 </script>
 
 <style scoped lang="scss">
@@ -19,7 +20,7 @@ defineProps({ email: { type: String, default: "" } });
   aspect-ratio: 726 / 138;
   // Lets the label size itself from the bar's width (cqw)
   container-type: size;
-  background-color: black;
+  background-color: var(--color-ink);
 }
 
 .cta-link {
@@ -28,7 +29,7 @@ defineProps({ email: { type: String, default: "" } });
   justify-content: center;
   gap: 0.5em;
   height: 100%;
-  color: white;
+  color: var(--color-paper);
   // Full size from 375px-wide phones up; below that it scales with the bar's width
   // (4.9cqw is 0.85rem on the 295px-wide bar of a 375px phone)
   font-size: min(0.85rem, 4.9cqw);
@@ -40,6 +41,12 @@ defineProps({ email: { type: String, default: "" } });
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
+}
+
+// Until the browser puts the address together, CSS shows it in the same place, so it
+// doesn't pop in
+.pending::before {
+  content: attr(data-user) "@" attr(data-domain);
 }
 
 .cta-arrow {

@@ -7,7 +7,3 @@
 <script setup>
 import MiddleLogo from "~/assets/logo/metaMiddle.svg";
 </script>
-
-<style scoped>
-
-</style>

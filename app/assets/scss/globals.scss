@@ -1,3 +1,5 @@
 // Injected into every component <style lang="scss"> block (see nuxt.config.ts)
 @forward "variables";
 @forward "breakpoints";
+@forward "type";
+@forward "interaction";

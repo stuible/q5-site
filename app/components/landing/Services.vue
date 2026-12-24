@@ -2,16 +2,16 @@
   <ul id="services">
     <li>
       Web
-      <br >Development
+      <br>Development
     </li>
     <li>
       Design
-      <br >Strategy
+      <br>Strategy
     </li>
     <li>
       <span>
         Enterprise
-        <br >Solutions
+        <br>Solutions
       </span>
     </li>
   </ul>
@@ -20,22 +20,15 @@
 <style lang="scss">
 #services {
   display: flex;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
   font-weight: bold;
   justify-content: space-between;
 
+  // On phones the words sit inside the Q5 mark and shrink with it
   font-size: shrink-below($logo-text-shrink-below, $mobile-font-size * 0.75);
   @include breakpoint(phone) {
-    font-size: 1em;
-  }
-  @include breakpoint(thone) {
-    font-size: 1.5em;
-  }
-  @include breakpoint(phablet) {
-    font-size: 2em;
-  }
-  @include breakpoint(tablet) {
-    font-size: 2.5em;
+    font-size: clamp(1rem, 4.7vw - 4.6px, 2.5rem);
   }
 
   li {
