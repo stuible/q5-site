@@ -17,7 +17,9 @@ useHead({
 const route = useRoute()
 
 // Whether the nav is in its home-page mode (read by the default layout)
-const homeNav = useState('home-nav', () => route.path === '/')
+const homeNav = useState('home-nav')
+// Set on every mount, not only the first: leaving the error page mounts the app again
+homeNav.value = route.path === '/'
 
 // Fades the old page out, then the new one in. The nav switches modes in between,
 // once the old page is gone and Nuxt has restored the scroll position (a frame

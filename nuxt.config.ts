@@ -1,3 +1,6 @@
+import { rename } from 'node:fs/promises'
+import { join } from 'node:path'
+
 const description =
   'Q5 is a Vancouver-based, Canadian web development consultancy that creates digital solutions for growing businesses.'
 
@@ -103,7 +106,17 @@ export default defineNuxtConfig({
     id: process.env.GOOGLE_ANALYTICS_ID,
   },
 
+  sitemap: { exclude: ['/404/'] },
+
   hooks: {
+    // Nuxt's own 404.html is blank until its JavaScript runs; use the prerendered page
+    'nitro:init'(nitro) {
+      nitro.hooks.hook('prerender:done', async () => {
+        const dir = nitro.options.output.publicDir
+        await rename(join(dir, '404/index.html'), join(dir, '404.html'))
+      })
+    },
+
     // Nuxt would prefetch the hero video for everyone; let the <video> decide, since
     // phones and reduced-motion visitors never play it
     'build:manifest'(manifest) {
@@ -126,7 +139,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/sitemap.xml', '/robots.txt'],
+      routes: ['/', '/404/', '/sitemap.xml', '/robots.txt'],
     },
   },
 

@@ -1,9 +1,12 @@
 <template>
-  <a :href="href" :target="target" class="button"><slot /></a>
+  <NuxtLink v-if="to" :to="to" class="button"><slot /></NuxtLink>
+  <a v-else :href="href" :target="target" class="button"><slot /></a>
 </template>
 
 <script setup>
 defineProps({
+  // A page of this site; use `href` for everything else
+  to: { type: String, default: undefined },
   href: { type: String, default: undefined },
   target: { type: String, default: undefined },
 });
